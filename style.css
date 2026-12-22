@@ -1,0 +1,768 @@
+
+/* ==============================
+   PORTFOLIO TOKO
+   FINAL CSS
+============================== */
+
+/* RESET */
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    --warna-utama: #111827;
+    --warna-aksen: #16a34a;
+    --warna-aksen-hover: #15803d;
+    --warna-latar: #f8fafc;
+    --warna-kartu: #ffffff;
+    --warna-teks: #1f2937;
+    --warna-redup: #6b7280;
+    --warna-border: #e5e7eb;
+    --radius-kartu: 16px;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-width: 280px;
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: var(--warna-latar);
+    color: var(--warna-teks);
+    line-height: 1.6;
+    -webkit-text-size-adjust: 100%;
+}
+
+/* HEADER */
+header {
+    position: relative;
+    overflow: hidden;
+    padding: 38px 20px;
+    background:
+        radial-gradient(
+            circle at 90% 10%,
+            rgba(22, 163, 74, 0.18),
+            transparent 38%
+        ),
+        var(--warna-utama);
+    border-bottom: 4px solid var(--warna-aksen);
+}
+
+header h1 {
+    max-width: 800px;
+    margin: 0 0 10px;
+    color: white;
+    font-size: clamp(28px, 6vw, 42px);
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -1px;
+}
+
+header p {
+    max-width: 600px;
+    margin: 0;
+    color: #d1d5db;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+/* MAIN */
+main {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 24px 16px 40px;
+}
+
+/* PRODUK */
+.produk h2 {
+    margin-bottom: 8px;
+    color: var(--warna-utama);
+    font-size: clamp(22px, 4vw, 28px);
+    font-weight: 800;
+    line-height: 1.3;
+}
+
+#jumlah-produk {
+    margin: 0 0 12px;
+    color: var(--warna-redup);
+    font-size: 14px;
+}
+
+/* PENCARIAN DAN FILTER */
+#pencarian,
+#filter-kategori,
+#urutan-harga {
+    display: block;
+    width: 100%;
+    min-height: 48px;
+    margin: 8px 0;
+    padding: 12px 15px;
+    border: 1px solid var(--warna-border);
+    border-radius: 12px;
+    background: white;
+    color: var(--warna-teks);
+    font-family: inherit;
+    font-size: 15px;
+    transition: border-color 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+#pencarian::placeholder {
+    color: #9ca3af;
+}
+
+#pencarian:focus,
+#filter-kategori:focus,
+#urutan-harga:focus {
+    outline: none;
+    border-color: var(--warna-aksen);
+    box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.12);
+}
+
+/* WADAH PENCARIAN */
+.wadah-pencarian {
+    position: relative;
+    width: 100%;
+}
+
+.wadah-pencarian #pencarian {
+    padding-right: 44px;
+}
+
+/* TOMBOL HAPUS PENCARIAN */
+#hapus-pencarian {
+    position: absolute;
+    top: 50%;
+    right: 10px;
+    transform: translateY(-50%);
+    width: 32px;
+    height: 32px;
+    border: 1px solid #d1d5db;
+    border-radius: 50%;
+    background: #f3f4f6;
+    color: #374151;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+#hapus-pencarian[hidden] {
+    display: none;
+}
+
+#hapus-pencarian:hover {
+    background: #e5e7eb;
+}
+
+/* GRID PRODUK */
+#daftar-produk {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 16px;
+    margin-top: 20px;
+}
+
+/* KARTU PRODUK */
+.kartu-produk {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 2px;
+    overflow: hidden;
+    padding: 12px;
+    border: 1px solid var(--warna-border);
+    border-radius: var(--radius-kartu);
+    background: var(--warna-kartu);
+    box-shadow: 0 3px 12px rgba(15, 23, 42, 0.045);
+    transition: transform 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+/* GAMBAR PRODUK */
+.gambar-produk {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    margin-bottom: 12px;
+    border-radius: 10px;
+    background: #f8fafc;
+    object-fit: contain;
+}
+
+/* INFORMASI PRODUK */
+.info-produk {
+    display: flex;
+    min-width: 0;
+    flex: 1;
+    flex-direction: column;
+    gap: 10px;
+    padding: 12px 2px 2px;
+}
+
+.info-produk h3 {
+    margin: 0;
+    color: var(--warna-utama);
+    font-size: 15px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.harga-produk {
+    margin: 0;
+    color: var(--warna-aksen-hover);
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: -0.2px;
+}
+
+/* TOMBOL PESAN */
+.tombol-pesan {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    margin-top: auto;
+    padding: 11px 8px;
+    border: none;
+    border-radius: 10px;
+    background: var(--warna-aksen);
+    color: white;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.4;
+    text-align: center;
+    overflow-wrap: anywhere;
+    cursor: pointer;
+    transition: background-color 0.2s ease,
+                transform 0.2s ease;
+}
+
+.tombol-pesan:hover {
+    background: var(--warna-aksen-hover);
+}
+
+/* KERANJANG */
+.keranjang {
+    margin-top: 32px;
+    padding: 20px 16px;
+    border: 1px solid var(--warna-border);
+    border-radius: 18px;
+    background: white;
+    box-shadow: 0 5px 20px rgba(15, 23, 42, 0.05);
+}
+
+.keranjang h2 {
+    margin: 0 0 18px;
+    color: var(--warna-utama);
+    font-size: 22px;
+    letter-spacing: -0.4px;
+}
+
+.keranjang p {
+    margin-bottom: 8px;
+}
+
+/* DAFTAR KERANJANG */
+#daftar-keranjang {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+#daftar-keranjang li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    padding: 12px;
+    border: 1px solid var(--warna-border);
+    border-radius: 12px;
+    background: white;
+    overflow-wrap: anywhere;
+}
+
+#daftar-keranjang li span {
+    min-width: 0;
+    flex: 1 1 100%;
+    color: var(--warna-teks);
+    font-size: 14px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+/* TOMBOL KONTROL KERANJANG */
+#daftar-keranjang li button {
+    min-width: 40px;
+    min-height: 40px;
+    padding: 8px 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 9px;
+    background: #f9fafb;
+    color: var(--warna-teks);
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+#daftar-keranjang li button:last-child {
+    border-color: #fecaca;
+    background: #fef2f2;
+    color: #b91c1c;
+}
+
+/* KERANJANG KOSONG */
+#keranjang-kosong {
+    margin: 16px 0;
+    padding: 16px;
+    border: 1px dashed #d1d5db;
+    border-radius: 12px;
+    background: #f9fafb;
+    color: var(--warna-redup);
+    font-size: 14px;
+    text-align: center;
+}
+
+/* RINGKASAN BELANJA */
+#jumlah-keranjang {
+    color: var(--warna-aksen-hover);
+    font-weight: 700;
+}
+
+#total-belanja {
+    margin-top: 14px;
+    color: var(--warna-aksen-hover);
+    font-size: 24px;
+    font-weight: 800;
+    overflow-wrap: anywhere;
+}
+
+/* CHECKOUT DAN KOSONGKAN KERANJANG */
+#checkout-wa,
+#kosongkan-keranjang {
+    width: 100%;
+    min-height: 46px;
+    margin-top: 12px;
+    padding: 12px 16px;
+    border-radius: 11px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+#checkout-wa {
+    border: none;
+    background: var(--warna-aksen);
+    color: white;
+}
+
+#checkout-wa:hover {
+    background: var(--warna-aksen-hover);
+}
+
+#kosongkan-keranjang {
+    border: 1px solid #fecaca;
+    background: white;
+    color: #b91c1c;
+}
+
+#kosongkan-keranjang:hover {
+    background: #fef2f2;
+}
+
+/* FOOTER */
+footer {
+    margin-top: 36px;
+    padding: 24px 20px;
+    border-top: 1px solid var(--warna-border);
+    background: var(--warna-utama);
+    color: #d1d5db;
+    font-size: 13px;
+    line-height: 1.8;
+    text-align: center;
+}
+
+footer p {
+    margin: 4px 0;
+}
+
+footer a {
+    color: #86efac;
+    text-decoration: none;
+}
+
+footer a:hover {
+    text-decoration: underline;
+}
+
+/* FOKUS KEYBOARD */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid #16a34a;
+    outline-offset: 3px;
+}
+
+/* INTERAKSI */
+button,
+select {
+    min-height: 44px;
+}
+
+.tombol-pesan:active,
+#checkout-wa:active,
+#kosongkan-keranjang:active,
+#daftar-keranjang li button:active {
+    transform: scale(0.97);
+}
+
+/* TABLET */
+@media (min-width: 700px) {
+    main {
+        padding: 32px 24px 48px;
+    }
+
+    header {
+        padding: 48px 28px;
+    }
+
+    header h1,
+    header p {
+        margin-right: auto;
+        margin-left: auto;
+    }
+
+    #daftar-produk {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 22px;
+    }
+
+    .kartu-produk {
+        padding: 16px;
+    }
+
+    .kartu-produk:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 10px 24px rgba(15, 23, 42, 0.09);
+    }
+
+    .info-produk h3 {
+        font-size: 17px;
+    }
+
+    .harga-produk {
+        font-size: 18px;
+    }
+
+    .tombol-pesan {
+        font-size: 14px;
+    }
+
+    .keranjang {
+        padding: 24px;
+    }
+
+    #daftar-keranjang li {
+        gap: 10px;
+    }
+
+    #daftar-keranjang li span {
+        font-size: 15px;
+    }
+
+    #checkout-wa,
+    #kosongkan-keranjang {
+        width: auto;
+        min-width: 200px;
+    }
+}
+
+/* DESKTOP */
+@media (min-width: 1000px) {
+    .layout-toko {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 320px;
+        align-items: start;
+        gap: 28px;
+    }
+
+    .keranjang {
+        position: sticky;
+        top: 20px;
+        margin-top: 0;
+    }
+
+    #daftar-produk {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+/* HP KECIL */
+@media (max-width: 380px) {
+    header {
+        padding: 30px 16px;
+    }
+
+    header h1 {
+        letter-spacing: -0.5px;
+    }
+
+    header p {
+        font-size: 14px;
+    }
+
+    main {
+        padding-right: 12px;
+        padding-left: 12px;
+    }
+
+    #daftar-produk {
+        gap: 10px;
+    }
+
+    .kartu-produk {
+        min-width: 0;
+        padding: 9px;
+        border-radius: 12px;
+    }
+
+    .info-produk h3 {
+        font-size: 14px;
+    }
+
+    .harga-produk {
+        font-size: 15px;
+    }
+
+    .tombol-pesan {
+        padding-right: 3px;
+        padding-left: 3px;
+        font-size: 12px;
+    }
+
+    #total-belanja {
+        font-size: 22px;
+    }
+}
+
+/* PENGATURAN ANIMASI */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+
+/* POPUP DETAIL PRODUK */
+.popup-produk {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.75);
+}
+
+.popup-produk[hidden] {
+    display: none;
+}
+
+.popup-konten {
+    position: relative;
+    width: 100%;
+    max-width: 400px;
+    padding: 24px;
+    background: #ffffff;
+    color: #222222;
+    border-radius: 16px;
+    text-align: center;
+}
+
+.popup-konten img {
+    width: 100%;
+    max-height: 240px;
+    object-fit: contain;
+    border-radius: 10px;
+}
+
+.tutup-popup {
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    border: none;
+    background: transparent;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+#detail-harga {
+    color: #16803c;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+#detail-tambah {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    background: #16803c;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+
+/* ANIMASI POPUP */
+@keyframes popupMuncul {
+    from {
+        opacity: 0;
+        transform: scale(0.92);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.popup-produk:not([hidden]) .popup-konten {
+    animation: popupMuncul 0.25s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .popup-produk:not([hidden]) .popup-konten {
+        animation: none;
+    }
+}
+
+
+/* INTERAKSI KARTU PRODUK */
+.kartu-produk {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.gambar-produk {
+    transition: transform 0.25s ease;
+}
+
+/* Efek saat disentuh atau diklik */
+.kartu-produk:active {
+    transform: scale(0.98);
+}
+
+.tombol-pesan,
+#detail-tambah {
+    transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.tombol-pesan:active,
+#detail-tambah:active {
+    transform: scale(0.97);
+    filter: brightness(0.9);
+}
+
+/* Hover khusus perangkat yang mendukung mouse */
+@media (hover: hover) {
+    .kartu-produk:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    .gambar-produk:hover {
+        transform: scale(1.04);
+    }
+
+    .tombol-pesan:hover,
+    #detail-tambah:hover {
+        filter: brightness(1.08);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .kartu-produk,
+    .gambar-produk,
+    .tombol-pesan,
+    #detail-tambah {
+        transition: none;
+    }
+}
+
+/* HEADER DESKTOP */
+@media (min-width: 1000px) {
+    header {
+        padding: 64px 40px;
+        text-align: center;
+    }
+
+    header h1 {
+        font-size: 48px;
+        letter-spacing: -1.5px;
+    }
+
+    header p {
+        font-size: 16px;
+    }
+}
+
+/* POLISH SIDEBAR DESKTOP */
+@media (min-width: 1000px) {
+    .keranjang {
+        padding: 24px;
+        border-radius: 16px;
+    }
+
+    .keranjang h2 {
+        font-size: 20px;
+    }
+
+    #daftar-keranjang li {
+        flex-wrap: wrap;
+    }
+
+    #checkout-wa,
+    #kosongkan-keranjang {
+        width: 100%;
+        min-width: 0;
+    }
+}
+
+/* FOOTER PORTFOLIO */
+footer h2 {
+    margin: 0 0 8px;
+    color: #ffffff;
+    font-size: 22px;
+    font-weight: 800;
+}
+
+.footer-teknologi {
+    margin-top: 16px;
+    color: #86efac;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.footer-copy {
+    margin-top: 18px;
+    color: #9ca3af;
+    font-size: 12px;
+}
